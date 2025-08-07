@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Image Click Description</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 30px;
+    }
+
+    #description {
+      margin-top: 20px;
+      display: none;
+      font-size: 18px;
+      color: #333;
+    }
+
+    img {
+      width: 300px;
+      cursor: pointer;
+      border: 2px solid #ccc;
+      border-radius: 8px;
+      transition: 0.3s;
+    }
+
+    img:hover {
+      border-color: #777;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Click the Image to See Description</h2>
+
+  <img id="myImage" src="moountain.jpg" alt="Descriptive Image" onclick="showDescription()">
+
+  <div id="description">
+    <p>This is a beautiful image showing the scenery of a peaceful mountain landscape during sunset. It represents the calm and beauty of nature.</p>
+  </div>
+
+  <script>
+    function showDescription() {
+      var desc = document.getElementById("description");
+      desc.style.display = "block";
+    }
+  </script>
+
+</body>
+</html>

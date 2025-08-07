@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Symposium Registration Form</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f1f1f1;
+        }
+        .form-container {
+            background-color: white;
+            padding: 50px;
+            border-radius: 10px;
+            max-width: 500px;
+            margin: auto;
+            margin-top: 40px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        h2 {
+            text-align: center;
+            color: #333;
+        }
+        label {
+            display: block;
+            margin-top: 15px;
+            margin-bottom: 25px;
+        }
+        input[type="text"], select {
+            width: 100%;
+            padding: 8px;
+           
+            
+        }
+        .radio-group, .checkbox-group {
+            margin-top: 5px;
+        }
+        .radio-group input, .checkbox-group input {
+            margin-right: 10px;
+        }
+        button {
+            margin-top: 20px;
+            width: 100%;
+            padding: 10px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            font-size: 16px;
+            border-radius: 5px;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        .success-message {
+            display: none;
+            color: green;
+            font-weight: bold;
+            text-align: center;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="form-container">
+    <h2>Symposium Registration Form</h2>
+    <form id="registrationForm">
+        <label for="name">Name:</label>
+        <input type="text" id="name" name="name" required>
+
+        <label for="college">College Name:</label>
+        <input type="text" id="college" name="college" required>
+
+        <label for="year">Year:</label>
+        <select id="year" name="year" required>
+            <option value="">--Select Year--</option>
+            <option value="1st">1st Year</option>
+            <option value="2nd">2nd Year</option>
+            <option value="3rd">3rd Year</option>
+            <option value="4th">4th Year</option>
+        </select>
+
+        <label for="department">Department:</label>
+        <input type="text" id="department" name="department" required>
+
+        <label>Event Type:</label>
+        <div class="radio-group">
+            <input type="radio" id="technical" name="event_type" value="Technical" required>
+            <label for="technical" style="display:inline;">Technical</label>
+            <input type="radio" id="nontechnical" name="event_type" value="Non-Technical">
+            <label for="nontechnical" style="display:inline;">Non-Technical</label>
+        </div>
+
+        <label>Accommodation:</label>
+        <div class="radio-group">
+            <input type="radio" id="accommodation_yes" name="accommodation" value="Yes" required>
+            <label for="accommodation_yes" style="display:inline;">Yes</label>
+            <input type="radio" id="accommodation_no" name="accommodation" value="No">
+            <label for="accommodation_no" style="display:inline;">No</label>
+        </div>
+
+        <label>Fee Details:</label>
+        <div class="checkbox-group">
+            <input type="checkbox" id="registration_fee" name="fee[]" value="Registration Fee">
+            <label for="registration_fee" style="display:inline;">Registration Fee</label><br>
+            <input type="checkbox" id="event_fee" name="fee[]" value="Event Fee">
+            <label for="event_fee" style="display:inline;">Event Fee</label><br>
+            <input type="checkbox" id="accommodation_fee" name="fee[]" value="Accommodation Fee">
+            <label for="accommodation_fee" style="display:inline;">Accommodation Fee</label>
+        </div>
+
+        <button type="submit">Register</button>
+    </form>
+
+    <div class="success-message" id="successMessage">
+        🎉 Registration Successful! Thank you for registering.
+    </div>
+</div>
+
+<script>
+    document.getElementById("registrationForm").addEventListener("submit", function(event){
+        event.preventDefault(); // Prevent real submission
+        document.getElementById("successMessage").style.display = "block";
+        // Optionally, you can reset the form
+        document.getElementById("registrationForm").reset();
+    });
+</script>
+
+</body>
+</html>
+

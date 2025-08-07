@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Number to Words Converter</title>
+    <script>
+        function convertToWords() {
+            let num = document.getElementById("number").value;
+            let resultBox = document.getElementById("result");
+            
+            // Check if the input is a number
+            if (isNaN(num)) {
+                resultBox.value = "Not a number";
+                return;
+            }
+            
+            // Convert the input to a number and check if it's in range
+            num = parseInt(num);
+            if (num < 0 || num > 999) {
+                resultBox.value = "Out of range";
+                return;
+            }
+            
+            // Arrays for number to word conversion
+            const ones = ["", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Eleven", "Twelve", "Thirteen", "Fourteen", "Fifteen", "Sixteen", "Seventeen", "Eighteen", "Nineteen"];
+            const tens = ["", "", "Twenty", "Thirty", "Forty", "Fifty", "Sixty", "Seventy", "Eighty", "Ninety"];
+            
+            let words = "";
+            
+            if (num >= 100) {
+                words += ones[Math.floor(num / 100)] + " Hundred ";
+                num = num % 100;
+            }
+            
+            if (num >= 20) {
+                words += tens[Math.floor(num / 10)] + " ";
+                num = num % 10;
+            }
+            
+            if (num > 0) {
+                words += ones[num];
+            }
+            
+            resultBox.value = words.trim() || "Zero";
+        }
+    </script>
+</head>
+<body>
+    <h1>Number to Words Converter</h1>
+    <label for="number">Enter a number (0-999):</label>
+    <input type="text" id="number" />
+    <button onclick="convertToWords()">Convert</button>
+    <br><br>
+    <label for="result">Result:</label>
+    <input type="text" id="result" readonly />
+</body>
+</html>

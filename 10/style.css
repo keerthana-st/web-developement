@@ -1,0 +1,57 @@
+/* Set background image and default font */
+body {
+  background-image: url('https://www.transparenttextures.com/patterns/geometry.png');
+  background-repeat: repeat;
+  font-family: 'Arial', sans-serif;
+  margin: 0;
+  padding: 20px;
+  color: #333;
+}
+
+/* Container for content */
+.container {
+  background-color: rgba(255, 255, 255, 0.85);
+  padding: 20px;
+  border-radius: 12px;
+  max-width: 700px;
+  margin: auto;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* Font styles */
+.serif {
+  font-family: 'Times New Roman', Times, serif;
+  font-size: 18px;
+  font-style: italic;
+}
+
+.sans-serif {
+  font-family: 'Helvetica', sans-serif;
+  font-weight: bold;
+}
+
+.monospace {
+  font-family: 'Courier New', Courier, monospace;
+  background-color: #f4f4f4;
+  padding: 5px;
+  display: inline-block;
+}
+
+/* Link styles */
+a:link {
+  color: blue;
+  text-decoration: none;
+}
+
+a:visited {
+  color: purple;
+}
+
+a:hover {
+  color: red;
+  text-decoration: underline;
+}
+
+a:active {
+  color: green;
+}
